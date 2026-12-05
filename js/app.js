@@ -64,7 +64,7 @@ function renderHistory(){
  $("history").innerHTML=h.length?h.map(x=>{
  const d=validDate(x),date=d?d.toLocaleString():String(x.displayDate||x.date||"");
  const total=Number(x.total)||0;
- return '<div class="record"><div class="recordhead"><b>📦 '+escapeHTML(x.name||"—")+'</b><span class="pill '+(total<0?'loss':'')+'">'+money(total)+'</span></div><div class="detail">'+tr("date")+"："+escapeHTML(date)+'<br>'+tr("costWord")+"："+money(x.cost)+' · '+tr("priceWord")+"："+money(x.price)+'<br>'+tr("shipWord")+"："+money(x.shipping)+' · '+tr("fee")+"："+Number(x.fee||0)+'%<br>'+tr("qtyWord")+"："+(Number(x.quantity)||0)+' · '+tr("margin")+"："+(Number(x.rate)||0).toFixed(2)+'%</div><button class="dangerbtn" style="margin-top:9px" onclick="deleteRecord('+JSON.stringify(String(x.id))+')">'+tr("delete")+'</button></div>';
+ return '<div class="record"><div class="recordhead"><b>📦 '+escapeHTML(x.name||"—")+'</b><span class="pill '+(total<0?'loss':'')+'">'+money(total)+'</span></div><div class="detail">'+tr("date")+"："+escapeHTML(date)+'<br>'+tr("costWord")+"："+money(x.cost)+' · '+tr("priceWord")+"："+money(x.price)+'<br>'+tr("shipWord")+"："+money(x.shipping)+' · '+tr("fee")+"："+Number(x.fee||0)+'%<br>'+tr("qtyWord")+"："+(Number(x.quantity)||0)+' · '+tr("margin")+"："+(Number(x.rate)||0).toFixed(2)+'%</div><button class="dangerbtn" style="margin-top:9px" onclick="deleteRecord('+escapeHTML(JSON.stringify(String(x.id)))+')">'+tr("delete")+'</button></div>';
  }).join(""):'<div class="empty">'+(query?tr("noMatch"):tr("empty"))+'</div>';
 }
 function renderAll(){
